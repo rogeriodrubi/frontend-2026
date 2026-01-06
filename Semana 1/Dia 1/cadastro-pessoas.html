@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Pessoas - Prática Arrow Functions</title>
+    <link rel="stylesheet" href="cadastro-pessoas.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>👥 Cadastro de Pessoas</h1>
+        <p class="subtitle">Prática de Arrow Functions com JavaScript</p>
+      </header>
+
+      <section class="form-section">
+        <h2>➕ Cadastrar Nova Pessoa</h2>
+        <form id="formCadastro">
+          <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required placeholder="Digite o nome" />
+          </div>
+
+          <div class="form-group">
+            <label for="idade">Idade:</label>
+            <input
+              type="number"
+              id="idade"
+              required
+              min="1"
+              max="120"
+              placeholder="Digite a idade"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cidade">Cidade:</label>
+            <input
+              type="text"
+              id="cidade"
+              required
+              placeholder="Digite a cidade"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="profissao">Profissão:</label>
+            <input
+              type="text"
+              id="profissao"
+              required
+              placeholder="Digite a profissão"
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">Cadastrar Pessoa</button>
+        </form>
+      </section>
+
+      <section class="filters-section">
+        <h2>🔍 Filtros e Buscas</h2>
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label for="buscarNome">Buscar por Nome:</label>
+            <input type="text" id="buscarNome" placeholder="Digite o nome..." />
+          </div>
+
+          <div class="filter-group">
+            <label for="filtrarIdadeMin">Idade Mínima:</label>
+            <input
+              type="number"
+              id="filtrarIdadeMin"
+              min="0"
+              placeholder="Ex: 18"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="filtrarIdadeMax">Idade Máxima:</label>
+            <input
+              type="number"
+              id="filtrarIdadeMax"
+              min="0"
+              placeholder="Ex: 65"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label for="filtrarCidade">Filtrar por Cidade:</label>
+            <select id="filtrarCidade">
+              <option value="">Todas as cidades</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filtrarProfissao">Filtrar por Profissão:</label>
+            <select id="filtrarProfissao">
+              <option value="">Todas as profissões</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btnLimparFiltros" class="btn-secondary">
+            Limpar Filtros
+          </button>
+          <button id="btnOrdenarNome" class="btn-secondary">
+            Ordenar por Nome
+          </button>
+          <button id="btnOrdenarIdade" class="btn-secondary">
+            Ordenar por Idade
+          </button>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <h2>📊 Estatísticas</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalPessoas">0</div>
+            <div class="stat-label">Total de Pessoas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="mediaIdade">0</div>
+            <div class="stat-label">Idade Média</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalCidades">0</div>
+            <div class="stat-label">Cidades Únicas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalProfissoes">0</div>
+            <div class="stat-label">Profissões Únicas</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="list-section">
+        <h2>📋 Lista de Pessoas Cadastradas</h2>
+        <div id="contadorResultados" class="result-counter"></div>
+        <div id="listaPessoas" class="pessoas-list">
+          <p class="empty-message">
+            Nenhuma pessoa cadastrada ainda. Cadastre a primeira pessoa acima!
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="cadastro-pessoas.js"></script>
+  </body>
+</html>
